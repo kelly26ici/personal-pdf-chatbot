@@ -6,5 +6,33 @@ dist/
 wheels/
 *.egg-info
 
+# Secret files
+.env
+.env.*
+!.env.example
+
 # Virtual environments
 .venv
+
+# Chainlit runtime data
+.files/
+.chainlit/.files/
+.chainlit/*.db
+.chainlit/*.sqlite
+.chainlit/*.sqlite3
+
+# Local Qdrant storage
+.qdrant/
+
+# Test and tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/
