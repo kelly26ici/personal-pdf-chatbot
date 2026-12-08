@@ -15,6 +15,8 @@ from typing import Any
 from uuid import uuid4
 
 import chainlit as cl
+import hmac
+import os
 from langchain_core.messages import HumanMessage
 from langgraph.errors import GraphRecursionError
 from loguru import logger
@@ -294,3 +296,18 @@ async def on_chat_end() -> None:
 @cl.on_app_shutdown
 async def on_app_shutdown() -> None:
     await close_qdrant_clients()
+
+
+
+@cl.password_auth_callback
+def auth_callback(username: str, password: str):
+    """Restrict the hosted demo to credentials configured in the deployment."""
+    expected_username = os.getenv("CHAINLIT_DEMO_USERNAME", "")
+    expected_password = os.getenv("CHAINLIT_DEMO_PASSWORD", "")
+    if not expected_username or not expected_password:
+        return None
+    if hmac.compare_digest(username, expected_username) and hmac.compare_digest(
+        password, expected_password
+    ):
+        return cl.User(identifier=username, metadata={"role": "demo"})
+    return None
