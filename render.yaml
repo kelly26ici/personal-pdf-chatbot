@@ -1,0 +1,23 @@
+projects:
+  - name: personal-pdf-chatbot
+    environments:
+      - name: production
+        services:
+          - type: web
+            name: personal-pdf-chatbot
+            runtime: python
+            region: frankfurt
+            plan: free
+            buildCommand: pip install uv && uv sync --frozen --no-dev
+            startCommand: uv run chainlit run app.py --host 0.0.0.0 --port $PORT
+            healthCheckPath: /
+            autoDeployTrigger: commit
+            envVars:
+              - key: NVIDIA_API_KEY
+                sync: false
+              - key: CHAINLIT_AUTH_SECRET
+                generateValue: true
+              - key: CHAINLIT_DEMO_USERNAME
+                value: recruiter
+              - key: CHAINLIT_DEMO_PASSWORD
+                sync: false
